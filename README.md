@@ -16,26 +16,20 @@ The 2 core ping-pong setup w/ GPU load: Because the the 2 compute dies communica
 
 ![Latency vs GPU DMA load](latency_vs_load.png)
 
-
+### The ring setup
 The ring setup: In this test a thread was assigned to each core on the cpu(excluding core 0 & 11). The ping pong test was then performed once individually between each core and cycled through one at a time.
-The configurations:
-//std::vector<int> CORES_t{1,2,3,4,5,12,13,14,15,16,17};
-//std::vector<int> CORES_t{1,2,3,4,5,12,13,14,15,16,17,6};
+**The configurations:**
+//std::vector<int> CORES_t{1,2,3,4,5,12,13,14,15,16,17}; Execution time: 1.139 s
 
-//std::vector<int> CORES_t{1,6,2,7,3,8,4,9,5,10,12};
+//std::vector<int> CORES_t{1,2,3,4,5,12,13,14,15,16,17,6}; Execution time 2.318 s 
 
-//std::vector<int> CORES_t{1,2,3,4,5,6,7,8,9,10,12,13,14,15,16,17,18,19,20,21,22,23};
-without load 4.4785940338636365
-with max load 4.729
+//std::vector<int> CORES_t{1,6,2,7,3,8,4,9,5,10,12}; Execution time 3.155 s 
 
-//std::vector<int> CORES_t{1,2,3,4,5,12,13,14,15,16,17,6,7,8,9,10,18,19,20,21,22,23};
-without load 4.344567200893938
-with max load 4.608
+//std::vector<int> CORES_t{1,2,3,4,5,6,7,8,9,10,12,13,14,15,16,17,18,19,20,21,22,23}; Execution time 4.478
 
-//std::vector<int> CORES_t{1,6,2,7,3,8,4,9,5,10,12,18,13,19,14,20,15,21,16,22,17,23};
-without load 7.318295924121212
-with max load 7.774233152151516
+//std::vector<int> CORES_t{1,2,3,4,5,12,13,14,15,16,17,6,7,8,9,10,18,19,20,21,22,23}; Execution time 4.344
 
+//std::vector<int> CORES_t{1,6,2,7,3,8,4,9,5,10,12,18,13,19,14,20,15,21,16,22,17,23}; Execution time 7.318
 
 ### Interesting result: 
 Just by adding one core that is not in the same die doubles the amount of time for the program to complete. When doing the ring setup the GPU load does not have a large effect on the runtime. The number of coherent threads doesn't grow the execution time significantly once they are on multiple dies.

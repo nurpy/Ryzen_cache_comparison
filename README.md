@@ -19,25 +19,25 @@ The 2 core ping-pong setup w/ GPU load: Because the the 2 compute dies communica
 ### The ring setup
 The ring setup: In this test a thread was assigned to each core on the cpu(excluding core 0 & 11). The ping pong test was then performed once individually between each core and cycled through one at a time.
 **The configurations:**
-//std::vector<int> CORES_t{1,2,3,4,5,12,13,14,15,16,17}; Execution time: 1.139 s
+
+//std::vector<int> CORES_t{1,2,3,4,5,12,13,14,15,16,17}; Execution time: 1.139 s 
 
 //std::vector<int> CORES_t{1,2,3,4,5,12,13,14,15,16,17,6}; Execution time 2.318 s 
 
 //std::vector<int> CORES_t{1,6,2,7,3,8,4,9,5,10,12}; Execution time 3.155 s 
 
-//std::vector<int> CORES_t{1,2,3,4,5,6,7,8,9,10,12,13,14,15,16,17,18,19,20,21,22,23}; Execution time 4.478
+//std::vector<int> CORES_t{1,2,3,4,5,6,7,8,9,10,12,13,14,15,16,17,18,19,20,21,22,23}; Execution time 4.478 s
 
-//std::vector<int> CORES_t{1,2,3,4,5,12,13,14,15,16,17,6,7,8,9,10,18,19,20,21,22,23}; Execution time 4.344
+//std::vector<int> CORES_t{1,2,3,4,5,12,13,14,15,16,17,6,7,8,9,10,18,19,20,21,22,23}; Execution time 4.344 s
 
-//std::vector<int> CORES_t{1,6,2,7,3,8,4,9,5,10,12,18,13,19,14,20,15,21,16,22,17,23}; Execution time 7.318
-
+//std::vector<int> CORES_t{1,6,2,7,3,8,4,9,5,10,12,18,13,19,14,20,15,21,16,22,17,23}; Execution time 7.318 s
 ### Interesting result: 
 Just by adding one core that is not in the same die doubles the amount of time for the program to complete. When doing the ring setup the GPU load does not have a large effect on the runtime. The number of coherent threads doesn't grow the execution time significantly once they are on multiple dies.
 
 
 ### Ways to make this test better:
-- Use steady GPU load (full-speed `h2d`, `d2h`, `both`) instead of the on/off rate limit
-- Lock infinity fabric & CPU clocks to a certain frequency
+- Using steady GPU load and isolation reads from writes instead of the on/off rate limit
+- Lock infinity fabric & core clocks to a certain frequency
 ### Interesting things to see: 
 - **DRAM latency probe** running alongside the ping-pong
 - **Fabric clock (FCLK) sweep** to split latency between the dies and the IO die

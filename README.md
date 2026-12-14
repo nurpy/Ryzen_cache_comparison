@@ -34,9 +34,15 @@ without load 7.318295924121212
 with max load 7.774233152151516
 
 
-Interesting result: Just by adding one core that is not in the same die doubles the amount of time for the program to complete. When doing the ring setup the GPU load does not have a large effect on the runtime. 
+### Interesting result: 
+Just by adding one core that is not in the same die doubles the amount of time for the program to complete. When doing the ring setup the GPU load does not have a large effect on the runtime. The number of coherent threads doesn't grow the execution time significantly once they are on multiple dies.
 
 
-Ways to make this test better:
-Interesting things to see: 
+### Ways to make this test better:
+- Use steady GPU load (full-speed `h2d`, `d2h`, `both`) instead of the on/off rate limit
+- Lock infinity fabric & CPU clocks to a certain frequency
+### Interesting things to see: 
+- **DRAM latency probe** running alongside the ping-pong
+- **Fabric clock (FCLK) sweep** to split latency between the dies and the IO die
+- **How would this scale with more than 2 compute dies, or in a GPU?**
 

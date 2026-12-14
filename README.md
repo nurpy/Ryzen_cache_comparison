@@ -3,6 +3,9 @@
 The goal of the test: See the cost of cache coherence from a NoC perspective in a multi die system.
 The hardware: Ryzen 9 9900X3D (12 cores per die) w/ RTX 5070 ti
 
+### ping-pong test
+![ping-pong test](pingpong.png)
+
 ### The 2 core ping-pong setup
 The 2 core ping-pong setup: First 2 threads are created and assigned to different cores. These two threads continuously check the value of a shared cacheline and change the value once the value has been changed. This was done so you can see the amount of time it takes for the cache line to be invalidated & written to. The results can be seen below: There is a small difference in time between cores that are SMT siblings and cores that share the same die. There is a much larger difference approx 3x when compared to cores that exist on different dies.
 

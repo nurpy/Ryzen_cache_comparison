@@ -1,7 +1,7 @@
 
 
 The goal of the test: See the cost of cache coherence from a NoC perspective in a multi die system.
-The hardware: Ryzen 9 9900X3D (12 cores per die) w/ RTX 5070 ti
+The hardware: Ryzen 9 9900X3D (6 cores per die) w/ RTX 5070 ti
 
 ### ping-pong test
 ![ping-pong test](pingpong.png)

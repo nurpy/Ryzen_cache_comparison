@@ -32,3 +32,6 @@ Interesting result: Just by adding one core that is not in the same die doubles 
 
 Ways to make this test better:
 Interesting things to see: 
+
+![Core-to-core latency heatmap](heatmap_noload.png)
+![Latency vs GPU DMA load](latency_vs_load.png)

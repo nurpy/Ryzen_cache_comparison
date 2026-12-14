@@ -39,7 +39,7 @@ std::vector<std::string> split(std::string_view str, char delim){
 	return ret;
 }
 
-auto parse_cpus(std::string_view cpu_info){
+std::map<int, std::vector<std::pair<int, int>>> parse_cpus(std::string_view cpu_info){
 	auto split_ret = split(cpu_info,'\n');
 	//remove first element of arr
 	std::map<int,std::vector<std::pair<int,int>>> cpu_map{};
@@ -70,6 +70,7 @@ auto parse_cpus(std::string_view cpu_info){
 	return cpu_map;
 }
 
+/*
 int main() {
     std::string output = run_command("lscpu -e");
 
@@ -86,3 +87,4 @@ int main() {
 	}
     return 0;
 }   
+*/
